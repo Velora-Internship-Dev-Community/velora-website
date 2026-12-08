@@ -6,7 +6,7 @@ Two fonts, one rule: **headings use Bricolage Grotesque, everything else uses In
 
 | Role | Font | Tailwind class | Where it is set |
 | --- | --- | --- | --- |
-| Body, UI, labels, captions | Inter (400, 500, 600, 700) | `font-sans` (default on `<body>`) | `app/layout.tsx` via `next/font/google`, exposed as `--font-inter` |
+| Body, UI, labels, captions | Inter (variable, weights 100–900) | `font-sans` (default on `<body>`) | `app/layout.tsx` via `next/font/local`, exposed as `--font-inter` |
 | Headings, titles, buttons, key numbers | Bricolage Grotesque (400–800) | `font-heading` | `<link>` in `app/layout.tsx`, exposed as `--font-bricolage` in `app/globals.css` |
 
 Both are mapped in `tailwind.config.ts`:
@@ -18,9 +18,10 @@ fontFamily: {
 }
 ```
 
-Inter is self-hosted by Next.js (no external request at runtime). Bricolage Grotesque
-is not yet available in `next/font/google` on Next.js 14.2.31, so it loads from Google
-Fonts with `display=swap` (text shows in the fallback font first, then swaps).
+Inter is bundled locally from `app/fonts/InterVariable.woff2`, so builds do not need
+to reach Google Fonts to load it. Its SIL Open Font License is included alongside it.
+Bricolage Grotesque loads from Google Fonts with `display=swap` (text shows in the
+fallback font first, then swaps).
 
 ## How to use it
 
