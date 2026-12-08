@@ -14,6 +14,11 @@ const gridBg = {
   backgroundSize: "72px 72px",
 };
 
+const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
+const mapEmbedUrl = googleMapsKey
+  ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(googleMapsKey)}&q=${encodeURIComponent("Kicukiro District, Kigali, Rwanda")}`
+  : null;
+
 export default function ContactPage() {
   return (
     <>
@@ -40,39 +45,29 @@ export default function ContactPage() {
 
             {/* Left — map + info card */}
             <div className="flex flex-col gap-6">
-              {/*
-                OPEN DEPENDENCY: A maps provider API key is required to render
-                a live interactive map. Options:
-                  - Google Maps Embed API (needs NEXT_PUBLIC_GOOGLE_MAPS_KEY)
-                  - Mapbox GL JS (needs NEXT_PUBLIC_MAPBOX_TOKEN)
-                Until configured, a styled placeholder is shown below.
-                Replace the placeholder div with the appropriate embed/component.
-              */}
               <div
                 className="relative w-full overflow-hidden bg-[#e8edf2]"
                 style={{ borderRadius: "10px", height: "380px" }}
               >
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, #d0d8e4 1px, transparent 1px), linear-gradient(to bottom, #d0d8e4 1px, transparent 1px)",
-                    backgroundSize: "40px 40px",
-                  }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-blue">
-                      <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                      </svg>
-                    </div>
-                    <p className="text-xs font-medium text-slate-500">
-                      Map embed requires API key
-                    </p>
-                    <p className="text-xs text-slate-400">Kicukiro, Kigali, Rwanda</p>
-                  </div>
-                </div>
+                {mapEmbedUrl ? (
+                  <iframe
+                    title="Map showing Kicukiro District, Kigali, Rwanda"
+                    src={mapEmbedUrl}
+                    className="absolute inset-0 h-full w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                ) : (
+                  <iframe
+                    title="Map showing Kicukiro, Kigali"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96878.86202109748!2d30.1014798137384!3d-2.0381072763655297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca869eaf9a351%3A0x1bce7ea69ee733ab!2sKicukiro%2C%20Kigali!5e0!3m2!1sen!2srw!4v1796716892106!5m2!1sen!2srw"
+                    className="absolute inset-0 h-full w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                )}
               </div>
 
               {/* Info card */}
